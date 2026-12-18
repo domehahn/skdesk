@@ -1,0 +1,8 @@
+{{define "audit.html"}}{{template "head" .}}
+<h1>Audit log</h1>
+{{if .AuditOK}}<p class="APPROVED">Hash chain verifies. Head: <code>{{.AuditHead}}</code> (anchor this value outside the database).</p>
+{{else}}<p class="REJECTED">Hash chain does NOT verify: {{.AuditError}}</p>{{end}}
+<table><tr><th>#</th><th>When</th><th>Actor</th><th>Action</th><th>Item</th><th>Details</th><th>Hash</th></tr>
+{{range .Audit}}<tr><td>{{.Seq}}</td><td>{{.TS}}</td><td>{{.Actor}}</td><td>{{.Action}}</td><td>{{.ItemID}}</td><td><code>{{printf "%s" .Details}}</code></td><td><code>{{short .Hash}}</code></td></tr>{{end}}
+</table>
+{{template "foot" .}}{{end}}

@@ -1,0 +1,10 @@
+{
+  "payload": "eyJhcHByb3ZhbF9pZCI6InNrZGVzazpyZXYtMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxOmdvbGRlbiIsInN1YmplY3RfZGlnZXN0Ijoic2hhMjU2OmI4YjhiOGI4YjhiOGI4YjhiOGI4YjhiOGI4YjhiOGI4YjhiOGI4YjhiOGI4YjhiOGI4YjhiOGI4YjhiOGI4YjgiLCJlbnZpcm9ubWVudCI6InByb2R1Y3Rpb24iLCJjYXBhYmlsaXR5IjoiYWNjZXB0LXJldmlldy12ZXJkaWN0IiwicG9saWN5X2RpZ2VzdCI6InNoYTI1NjozZjNmM2YzZjNmM2YzZjNmM2YzZjNmM2YzZjNmM2YzZjNmM2YzZjNmM2YzZjNmM2YzZjNmM2YzZjNmM2YzZjNmIiwiYXBwcm92ZWRfYXQiOiIyMDI2LTEyLTE4VDA5OjAwOjAwWiIsImV4cGlyZXNfYXQiOiIyMDI2LTEyLTE4VDEwOjAwOjAwWiJ9",
+  "payloadType": "application/vnd.skgate.approval.v1+json",
+  "signatures": [
+    {
+      "keyid": "jwt:golden-approver",
+      "sig": "wvN6lkZI/EeQ7TUyOIHAjFNwo2ICpoVWOM1zmcEnPll5EsRiMI0rNjyqzk8olDte3hob3zPRoH6w8N09GD6JCQ=="
+    }
+  ]
+}

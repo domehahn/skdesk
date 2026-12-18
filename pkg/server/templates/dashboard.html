@@ -1,0 +1,21 @@
+{{define "dashboard.html"}}{{template "head" .}}
+<h1>Review queue</h1>
+<p class="muted">Items arrive through the intake API (POST /api/v1/reviews). There are no demo or seeded items.</p>
+{{if not .Items}}<p>No review items.</p>{{else}}
+<table>
+<tr><th>Item</th><th>Artifact</th><th>Subject digest</th><th>Environment</th><th>Tenant</th><th>Capability</th><th>Status</th><th>Approvals needed</th></tr>
+{{range .Items}}
+<tr>
+  <td><a href="/reviews/{{.ID}}"><code>{{.ID}}</code></a></td>
+  <td>{{.ArtifactName}} {{.ArtifactVersion}}</td>
+  <td><code title="{{.SubjectDigest}}">{{short .SubjectDigest}}</code></td>
+  <td>{{.Environment}}</td>
+  <td>{{.Tenant}}</td>
+  <td>{{.Capability}}</td>
+  <td class="{{.Status}}">{{.Status}}</td>
+  <td>{{.RequiredApprovals}}</td>
+</tr>
+{{end}}
+</table>
+{{end}}
+{{template "foot" .}}{{end}}

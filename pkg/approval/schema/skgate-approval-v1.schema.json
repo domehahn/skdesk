@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skillspec.dev/schemas/skgate-approval-v1.schema.json",
+  "title": "SkgateApprovalV1",
+  "description": "REFERENCE copy of the payload of a signed skgate approval (payloadType application/vnd.skgate.approval.v1+json). The normative definition is skgate internal/admission/approval.go (ApprovalPayload, verifyApproval); this schema mirrors it so that approval producers (skdesk, ADP) can be built against a contract. skgate decodes it with unknown fields refused, verifies the DSSE signature with an approver-purpose key scoped to environment and tenant, and refuses an approval whose signing keyid is the requester (separation of duties). The approver identity is the signing key, never a name in the payload.",
+  "type": "object",
+  "required": ["approval_id", "subject_digest", "environment", "capability", "policy_digest", "approved_at", "expires_at"],
+  "additionalProperties": false,
+  "properties": {
+    "approval_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9._:-]+$" },
+    "subject_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "The admission digest the approval is for: the package digest (sha256 of the archive) when the decision has one, else the artifact digest."
+    },
+    "environment": { "type": "string", "minLength": 1, "maxLength": 63 },
+    "capability": { "type": "string", "minLength": 1, "maxLength": 128, "description": "The capability the policy requires an approval for." },
+    "policy_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "description": "Digest of the skgate policy the approval was granted under." },
+    "approved_at": { "type": "string", "format": "date-time", "description": "Not in the future (beyond skgate's clock skew) and before expires_at." },
+    "expires_at": { "type": "string", "format": "date-time", "description": "Required; an approval without expiry is refused." }
+  }
+}

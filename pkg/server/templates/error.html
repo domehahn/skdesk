@@ -1,0 +1,6 @@
+{{define "error.html"}}{{template "head" .}}
+<h1>Refused</h1>
+<p class="error">{{.Error}}</p>
+{{if .StepUp}}<p><a href="/login?reauth=1&amp;return_to={{.ReturnTo}}">Re-authenticate with multi-factor</a> and try again.</p>{{end}}
+<p><a href="/">Back to the queue</a></p>
+{{template "foot" .}}{{end}}
