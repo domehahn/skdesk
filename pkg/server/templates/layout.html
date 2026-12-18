@@ -1,0 +1,24 @@
+{{define "head"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{.Title}} — skdesk</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">skdesk</a> <span class="muted">human approval desk for skgate</span>
+  <span class="who">
+  {{if .Actor.Subject}}{{if .Actor.Name}}{{.Actor.Name}}{{else}}{{.Actor.Subject}}{{end}}
+    <span class="muted">[{{range $i, $r := .Actor.Roles}}{{if $i}}, {{end}}{{$r}}{{end}}]{{if .Actor.MFA}} mfa{{else}} no-mfa{{end}}</span>
+    {{if has .Actor "admin"}}<a href="/audit">audit</a>{{end}}
+    {{if .CSRF}}<form class="inline" method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{.CSRF}}"><button>log out</button></form>{{end}}
+  {{end}}
+  </span>
+</header>
+<main>
+{{end}}
+{{define "foot"}}</main>
+</body>
+</html>
+{{end}}

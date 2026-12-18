@@ -1,0 +1,58 @@
+{{define "detail.html"}}{{template "head" .}}
+{{with .Detail}}
+<h1>Review <code>{{.Item.ID}}</code> <span class="{{.Item.Status}}">{{.Item.Status}}</span></h1>
+<table class="kv">
+<tr><th>Artifact</th><td>{{.Item.ArtifactName}} {{.Item.ArtifactVersion}}</td></tr>
+<tr><th>Subject (package) digest</th><td><code>{{.Item.SubjectDigest}}</code></td></tr>
+<tr><th>Tree digest</th><td><code>{{.Item.TreeDigest}}</code></td></tr>
+<tr><th>Environment / tenant</th><td>{{.Item.Environment}} / {{.Item.Tenant}}</td></tr>
+<tr><th>Policy digest</th><td><code>{{.Item.PolicyDigest}}</code></td></tr>
+<tr><th>Capability</th><td>{{.Item.Capability}}</td></tr>
+<tr><th>Author / publisher</th><td>{{.Item.Author}} / {{.Item.Publisher}}</td></tr>
+<tr><th>Requester</th><td>{{.Item.Requester}} (skgate principal: {{.Item.SkgateRequester}})</td></tr>
+<tr><th>skgate decision</th><td><code>{{.Item.SkgateDecisionID}}</code></td></tr>
+<tr><th>Reason</th><td class="pre">{{.Item.Reason}}</td></tr>
+<tr><th>Distinct approvers required</th><td>{{.Item.RequiredApprovals}}</td></tr>
+</table>
+
+<h2>Decisions</h2>
+{{if not .Decisions}}<p>None yet.</p>{{else}}
+<table><tr><th>When</th><th>Who</th><th>Verdict</th><th>Key</th><th>acr / amr</th><th>Comment</th></tr>
+{{range .Decisions}}<tr><td>{{ts .CreatedAt}}</td><td>{{.Actor}}</td><td>{{.Verdict}}</td><td><code>{{.KeyID}}</code></td><td>{{.ACR}} {{.AMR}}</td><td class="pre">{{.Comment}}</td></tr>{{end}}
+</table>{{end}}
+
+<h2>Approvals</h2>
+{{if not .Approvals}}<p>None yet.</p>{{else}}
+<table><tr><th>Approval id</th><th>Digest (revocation id approval:&lt;digest&gt;)</th><th>Status</th><th>Signatures</th><th>Expires</th><th></th></tr>
+{{range .Approvals}}<tr><td><code>{{.ApprovalID}}</code></td><td><code>{{.Digest}}</code></td><td>{{.Status}}</td><td>{{.SignerCount}}</td><td>{{ts .ExpiresAt}}</td>
+<td>{{if or (eq .Status "issued") (eq .Status "revocation-failed")}}{{if or (has $.Actor "approver") (has $.Actor "admin")}}
+<form method="post" action="/approvals/{{.ApprovalID}}/revoke">
+<input type="hidden" name="csrf_token" value="{{$.CSRF}}">
+<input name="reason" required maxlength="512" placeholder="reason">
+<button class="danger">Revoke at skgate</button></form>{{end}}{{end}}</td></tr>{{end}}
+</table>{{end}}
+{{end}}
+
+{{if .Envelope}}
+<h2>Signed approval (DSSE, application/vnd.skgate.approval.v1+json)</h2>
+<p class="muted">Present this envelope to skgate in <code>approval_records</code>. Also available at <code>GET /api/v1/reviews/{{.Detail.Item.ID}}/approval</code>.</p>
+<pre>{{.Envelope}}</pre>
+{{end}}
+
+{{if and (eq .Detail.Item.Status "PENDING") (has .Actor "approver")}}
+<h2>Decide</h2>
+<p class="muted">Approving needs a multi-factor login no older than {{.FreshFor}}. You cannot approve an item you authored, published or requested.
+{{if .Actor.MFA}}{{else}}Your current login is not multi-factor.{{end}}
+<a href="/login?reauth=1&amp;return_to=/reviews/{{.Detail.Item.ID}}">Re-authenticate</a></p>
+<form method="post" action="/reviews/{{.Detail.Item.ID}}/approve">
+<input type="hidden" name="csrf_token" value="{{.CSRF}}">
+<textarea name="comment" maxlength="4096" placeholder="comment (optional)"></textarea>
+<button class="ok">Approve and sign</button>
+</form>
+<form method="post" action="/reviews/{{.Detail.Item.ID}}/reject">
+<input type="hidden" name="csrf_token" value="{{.CSRF}}">
+<textarea name="reason" required maxlength="4096" placeholder="reason (required)"></textarea>
+<button class="danger">Reject</button>
+</form>
+{{end}}
+{{template "foot" .}}{{end}}

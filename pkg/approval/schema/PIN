@@ -1,0 +1,5 @@
+# Vendored from skillspec (read-only copy; do not edit by hand).
+repository: https://github.com/domehahn/skillspec
+commit: 6193318acb53354c6e69a8ae898c3bf191de5567
+path: schemas/skgate-approval-v1.schema.json
+sha256: 1ec04674c59ed8ccf73e2e8b5853df23e98d18441739ef49b8ce039b6653d50f

@@ -5,14 +5,14 @@ Thank you for your interest in contributing to `skdesk`! We welcome bug reports,
 ## Development Setup
 
 1. **Prerequisites**:
-   - Go 1.23+ installed (`go version`)
+   - Go 1.24+ installed (`go version`)
    - Git 2.30+
 
 2. **Clone and Build**:
    ```bash
    git clone https://github.com/domehahn/skdesk.git
    cd skdesk
-   go test ./...
+   GOPRIVATE=github.com/domehahn/skgate go test ./...
    ```
 
 ## Development Workflow

@@ -1,0 +1,9 @@
+{
+  "approval_id": "appr-01JF8Z5Y2X1W0V9U8T7S6R5Q4P",
+  "subject_digest": "sha256:b875cc1f70dfe77f7626fddda0cc7315643d851169cdf09a104d6233e0888ff5",
+  "environment": "production",
+  "capability": "network",
+  "policy_digest": "sha256:3f1d2c4b5a6978877665544332211000ffeeddccbbaa99887766554433221100",
+  "approved_at": "2026-12-18T09:00:00Z",
+  "expires_at": "2026-12-25T09:00:00Z"
+}

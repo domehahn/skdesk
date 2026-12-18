@@ -1,0 +1,45 @@
+{
+  "mode": "production",
+  "listen": "0.0.0.0:8080",
+  "public_url": "https://skdesk.example.internal",
+  "database": "/var/lib/skdesk/skdesk.db",
+  "oidc": {
+    "issuer": "https://idp.example.internal/realms/platform",
+    "client_id": "skdesk",
+    "client_secret_file": "/run/secrets/skdesk-oidc-client-secret",
+    "scopes": ["openid", "profile", "email", "groups"],
+    "groups_claim": "groups",
+    "required_acr": ["urn:example:acr:mfa"],
+    "mfa_amr": ["otp", "hwk", "mfa"],
+    "acr_values": "urn:example:acr:mfa",
+    "max_auth_age_seconds": 900
+  },
+  "roles": {
+    "viewer": ["skdesk-viewers"],
+    "requester": ["skdesk-requesters"],
+    "approver": ["skill-approvers"],
+    "admin": ["skdesk-admins"]
+  },
+  "approval": {
+    "ttl_seconds": 3600,
+    "max_ttl_seconds": 86400,
+    "production_environments": ["production", "prod"],
+    "two_person_rule": true,
+    "capabilities": ["accept-review-verdict", "network", "filesystem_write"]
+  },
+  "transit": {
+    "addr": "https://openbao.example.internal:8200",
+    "mount": "transit",
+    "token_file": "/run/secrets/skdesk-transit-token"
+  },
+  "approvers": [
+    {"subject": "3f6c1a52-alice", "transit_key": "skdesk-approver-alice", "environments": ["production", "staging"], "tenants": ["acme"]},
+    {"subject": "9b2e44d0-bob", "transit_key": "skdesk-approver-bob", "environments": ["production", "staging"], "tenants": ["acme"]}
+  ],
+  "skgate": {
+    "url": "https://skgate.example.internal",
+    "token_file": "/run/secrets/skdesk-skgate-admin-token"
+  },
+  "service_tokens_file": "/run/secrets/skdesk-service-tokens.json",
+  "session_ttl_seconds": 28800
+}
